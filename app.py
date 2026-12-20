@@ -1,3 +1,4 @@
+
 import streamlit as st
 import math
 import time
@@ -28,6 +29,7 @@ st.markdown("""
     font-size: 17px;
 }
 
+/* Blue calculate button */
 div.stButton > button {
     background-color: #2563eb;
     color: white;
@@ -35,6 +37,7 @@ div.stButton > button {
     border: none;
     padding: 10px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 div.stButton > button:hover {
@@ -42,6 +45,7 @@ div.stButton > button:hover {
     color: white;
 }
 
+/* White result box */
 .result {
     background: white;
     color: #141e30;
@@ -53,14 +57,39 @@ div.stButton > button:hover {
     margin-top: 20px;
 }
 
+/* Footer */
 .footer {
     color: #cbd5e1;
     text-align: center;
     margin-top: 40px;
+    padding: 15px;
+    font-size: 15px;
 }
+
+.creator {
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Radio button styling */
+div[role="radiogroup"] label {
+    color: white !important;
+}
+
+div[role="radiogroup"] label div[data-testid="stMarkdownContainer"] p {
+    color: white !important;
+}
+
+/* Selected radio circle */
+div[role="radiogroup"] label div[data-testid="stRadio"] {
+    color: #2563eb !important;
+}
+
 </style>
 
 <div class="title">√ Square Root Calculator</div>
+
 <div class="subtitle">
 Find the square root of integers and floating-point numbers!
 </div>
@@ -101,7 +130,9 @@ accuracy = st.radio(
 if st.button("Calculate Square Root", use_container_width=True):
 
     if number < 0:
-        st.error("Invalid input! Negative numbers do not have real square roots.")
+        st.error(
+            "Invalid input! Negative numbers do not have real square roots."
+        )
 
     else:
         ans = math.sqrt(number)
@@ -138,5 +169,6 @@ if st.button("Calculate Square Root", use_container_width=True):
 st.markdown("""
 <div class="footer">
     Made with ❤️ using Python and Streamlit
+    <p class="creator">Created by Yuvaan Soni © 2026</p>
 </div>
 """, unsafe_allow_html=True)
