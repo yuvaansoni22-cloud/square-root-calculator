@@ -1,7 +1,6 @@
 
 import streamlit as st
 import math
-import time
 
 st.set_page_config(
     page_title="Square Root Calculator",
@@ -29,7 +28,6 @@ st.markdown("""
     font-size: 17px;
 }
 
-/* Blue calculate button */
 div.stButton > button {
     background-color: #2563eb;
     color: white;
@@ -37,7 +35,6 @@ div.stButton > button {
     border: none;
     padding: 10px;
     font-weight: bold;
-    transition: 0.3s;
 }
 
 div.stButton > button:hover {
@@ -45,7 +42,6 @@ div.stButton > button:hover {
     color: white;
 }
 
-/* White result box */
 .result {
     background: white;
     color: #141e30;
@@ -57,13 +53,11 @@ div.stButton > button:hover {
     margin-top: 20px;
 }
 
-/* Footer */
 .footer {
     color: #cbd5e1;
     text-align: center;
     margin-top: 40px;
     padding: 15px;
-    font-size: 15px;
 }
 
 .creator {
@@ -72,20 +66,14 @@ div.stButton > button:hover {
     font-size: 16px;
 }
 
-/* Radio button styling */
+/* White radio labels */
 div[role="radiogroup"] label {
     color: white !important;
 }
 
-div[role="radiogroup"] label div[data-testid="stMarkdownContainer"] p {
+div[role="radiogroup"] p {
     color: white !important;
 }
-
-/* Selected radio circle */
-div[role="radiogroup"] label div[data-testid="stRadio"] {
-    color: #2563eb !important;
-}
-
 </style>
 
 <div class="title">√ Square Root Calculator</div>
@@ -97,14 +85,17 @@ Find the square root of integers and floating-point numbers!
 
 st.write("")
 
-# Select number type
+# NUMBER TYPE QUESTION
+st.write("**What type of number do you want to use?**")
+
 choice = st.radio(
-    "What type of number do you want to use?",
+    "Number type",
     ["Float", "Integer"],
-    horizontal=True
+    horizontal=True,
+    label_visibility="collapsed"
 )
 
-# Number input
+# NUMBER INPUT
 if choice == "Float":
     number = st.number_input(
         "Enter a floating-point number:",
@@ -119,14 +110,17 @@ else:
         step=1
     )
 
-# Accuracy check option
+# ACCURACY QUESTION
+st.write("**Do you want to check the computer's accuracy?**")
+
 accuracy = st.radio(
-    "Do you want to check the computer's accuracy?",
+    "Accuracy check",
     ["Yes", "No"],
-    horizontal=True
+    horizontal=True,
+    label_visibility="collapsed"
 )
 
-# Calculate button
+# CALCULATE BUTTON
 if st.button("Calculate Square Root", use_container_width=True):
 
     if number < 0:
@@ -165,7 +159,7 @@ if st.button("Calculate Square Root", use_container_width=True):
         else:
             st.info("Accuracy check skipped.")
 
-# Footer
+# FOOTER - OWNER CREDIT AT THE VERY BOTTOM
 st.markdown("""
 <div class="footer">
     Made with ❤️ using Python and Streamlit
