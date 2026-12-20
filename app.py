@@ -1,46 +1,144 @@
 
+import streamlit as st
 import math
 import time
 
-while True:
-    try:
-        a = input("Do you want to find the square root of a float or an integer? [float/integer]: ")
+st.set_page_config(
+    page_title="Square Root Calculator",
+    page_icon="√",
+    layout="centered"
+)
 
-        if a.lower() == "float":
-            b = float(input("Enter the number: "))
-            original = b
-            ans = math.sqrt(b)
-            print("The square root of", b, "is:", ans)
+# HTML and CSS styling
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
 
-        elif a.lower() == "integer" or a.lower() == "int":
-            c = int(input("Enter the number: "))
-            original = c
-            ans = math.sqrt(c)
-            print("The square root of", c, "is:", ans)
+.title {
+    color: white;
+    text-align: center;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 17px;
+}
+
+div.stButton > button {
+    background-color: #2563eb;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+}
+
+div.stButton > button:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
+
+.result {
+    background: white;
+    color: #141e30;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.footer {
+    color: #cbd5e1;
+    text-align: center;
+    margin-top: 40px;
+}
+</style>
+
+<div class="title">√ Square Root Calculator</div>
+<div class="subtitle">
+Find the square root of integers and floating-point numbers!
+</div>
+""", unsafe_allow_html=True)
+
+st.write("")
+
+# Select number type
+choice = st.radio(
+    "What type of number do you want to use?",
+    ["Float", "Integer"],
+    horizontal=True
+)
+
+# Number input
+if choice == "Float":
+    number = st.number_input(
+        "Enter a floating-point number:",
+        value=25.0,
+        step=0.1,
+        format="%.4f"
+    )
+else:
+    number = st.number_input(
+        "Enter an integer:",
+        value=25,
+        step=1
+    )
+
+# Accuracy check option
+accuracy = st.radio(
+    "Do you want to check the computer's accuracy?",
+    ["Yes", "No"],
+    horizontal=True
+)
+
+# Calculate button
+if st.button("Calculate Square Root", use_container_width=True):
+
+    if number < 0:
+        st.error("Invalid input! Negative numbers do not have real square roots.")
+
+    else:
+        ans = math.sqrt(number)
+
+        st.markdown(
+            f"""
+            <div class="result">
+                √{number} = {ans:.8f}
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        if accuracy == "Yes":
+
+            st.subheader("Accuracy Check")
+
+            u = ans * ans
+
+            st.write("**Entered number:**", number)
+            st.write("**Computer's answer:**", ans)
+            st.write("**Answer multiplied by itself:**", u)
+
+            if math.isclose(u, number):
+                st.success("Computer was correct!")
+                st.balloons()
+            else:
+                st.error("The computer's answer was inaccurate.")
 
         else:
-            print("ONLY FLOAT OR INTEGER!")
-            continue
+            st.info("Accuracy check skipped.")
 
-        # Square the answer to check the computer's accuracy
-        u = ans * ans
+# Footer
+st.markdown("""
+<div class="footer">
+    Made with ❤️ using Python and Streamlit
+</div>
+""", unsafe_allow_html=True)
 
-        d = input("Do you want to check the computer's accuracy? [y/n]: ")
-
-        if d.lower() == "yes" or d.lower() == "y":
-            print("Entered number:", original)
-            print("Computer's answer:", ans)
-            print("Answer multiplied by itself:", u)
-
-        elif d.lower() == "no" or d.lower() == "n":
-            print("Accuracy check skipped.")
-            continue
-
-        if math.isclose(u, original):
-            time.sleep(2)
-            print("Computer was correct.")
-        else:
-            print("Sorry, the computer was either wrong or there was no square root for", original, ".")
-
-    except ValueError:
-        print("Invalid input! Please enter a valid number.")
