@@ -1,309 +1,142 @@
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Free Square Root Calculator Online | Calculate Square Roots</title>
-
-    <meta name="description" content="Use our free online square root calculator to calculate square roots of integers and decimal numbers instantly. Easy, fast and free!">
-
-    <meta name="keywords" content="free square root calculator, online square root calculator, calculate square root, square root calculator online">
-
-    <!-- Google Search Console Verification -->
-    <meta name="google-site-verification" content="5s6bPyHGuPXn-B-z-7SkOCERwMsOmYZEpLTS7YDfh9A" />
-
-    <meta name="robots" content="index, follow">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #141e30, #243b55);
-            color: white;
-            line-height: 1.7;
-        }
-
-        header {
-            text-align: center;
-            padding: 65px 20px 35px;
-        }
-
-        h1 {
-            font-size: 38px;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #cbd5e1;
-            font-size: 18px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        .calculator {
-            background: white;
-            color: #141e30;
-            padding: 35px 20px;
-            text-align: center;
-            border-radius: 18px;
-            margin: 20px 0 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .calculator h2 {
-            margin-top: 0;
-            color: #141e30;
-        }
-
-        .button {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-weight: bold;
-            margin-top: 12px;
-            transition: 0.3s;
-        }
-
-        .button:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        .section {
-            margin: 35px 0;
-        }
-
-        h2, h3 {
-            color: #93c5fd;
-        }
-
-        .faq {
-            background: rgba(255,255,255,0.08);
-            padding: 18px;
-            border-radius: 12px;
-            margin: 15px 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 35px 20px;
-            color: #cbd5e1;
-            border-top: 1px solid rgba(255,255,255,0.15);
-            margin-top: 40px;
-        }
-
-        .creator {
-            color: white;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        @media(max-width: 600px) {
-            h1 {
-                font-size: 29px;
-            }
-
-            .calculator {
-                padding: 25px 15px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <h1>√ Free Square Root Calculator</h1>
-
-    <p class="subtitle">
-        Calculate square roots online quickly and easily!
-    </p>
-</header>
-
-<main class="container">
-
-    <!-- CALCULATOR LINK -->
-    <section class="calculator">
-
-        <h2>Online Square Root Calculator</h2>
-
-        <p>
-            Find the square root of integers and decimal
-            numbers using our free online calculator.
-        </p>
-
-        <a class="button"
-           href="https://square-root-calculator-p8vbzrh5fa7jwnfh8jjsew.streamlit.app/">
-           Open Square Root Calculator
-        </a>
-
-    </section>
-
-    <!-- INTRODUCTION -->
-    <section class="section">
-
-        <h2>What Is a Square Root?</h2>
-
-        <p>
-            A square root is a number that, when multiplied
-            by itself, produces the original number.
-            For example, the square root of 25 is 5 because
-            5 multiplied by 5 equals 25.
-        </p>
-
-        <p>
-            Our free square root calculator helps you
-            calculate square roots without doing the
-            calculations manually.
-        </p>
-
-    </section>
-
-    <!-- HOW TO USE -->
-    <section class="section">
-
-        <h2>How to Calculate a Square Root</h2>
-
-        <p>Using our online calculator is simple:</p>
-
-        <ol>
-            <li>Open the square root calculator.</li>
-            <li>Choose integer or decimal input.</li>
-            <li>Enter your number.</li>
-            <li>Click Calculate Square Root.</li>
-            <li>View your answer instantly.</li>
-        </ol>
-
-    </section>
-
-    <!-- EXAMPLES -->
-    <section class="section">
-
-        <h2>Square Root Examples</h2>
-
-        <p>
-            Here are some common square root calculations:
-        </p>
-
-        <ul>
-            <li>√4 = 2</li>
-            <li>√9 = 3</li>
-            <li>√16 = 4</li>
-            <li>√25 = 5</li>
-            <li>√36 = 6</li>
-            <li>√49 = 7</li>
-            <li>√64 = 8</li>
-            <li>√81 = 9</li>
-            <li>√100 = 10</li>
-        </ul>
-
-    </section>
-
-    <!-- FAQ -->
-    <section class="section">
-
-        <h2>Frequently Asked Questions</h2>
-
-        <div class="faq">
-
-            <h3>Is this square root calculator free?</h3>
-
-            <p>
-                Yes! You can use our online calculator for free.
-            </p>
-
-        </div>
-
-        <div class="faq">
-
-            <h3>Can I calculate decimal square roots?</h3>
-
-            <p>
-                Yes. The calculator supports integers and decimal numbers.
-            </p>
-
-        </div>
-
-        <div class="faq">
-
-            <h3>Can I calculate negative numbers?</h3>
-
-            <p>
-                Negative numbers do not have real square roots.
-                This calculator handles real square roots.
-            </p>
-
-        </div>
-
-        <div class="faq">
-
-            <h3>Is the calculator available worldwide?</h3>
-
-            <p>
-                Yes! Anyone with an internet connection can
-                access the published calculator.
-            </p>
-
-        </div>
-
-        <div class="faq">
-
-            <h3>How accurate is the calculator?</h3>
-
-            <p>
-                The calculator uses Python's mathematical
-                square root function to calculate results.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- FINAL BUTTON -->
-    <section class="calculator">
-
-        <h2>Calculate Your Square Root Now!</h2>
-
-        <p>
-            Try our free online square root calculator.
-        </p>
-
-        <a class="button"
-           href="https://square-root-calculator-p8vbzrh5fa7jwnfh8jjsew.streamlit.app/">
-           Calculate Now
-        </a>
-
-    </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-
-    <p>Free Online Square Root Calculator</p>
-
-    <p>Made with ❤️ using Python and Streamlit</p>
-
-    <p class="creator">
-        Created by Yuvaan Soni © 2026
-    </p>
-
-</footer>
-
-</body>
-</html>
-
+import streamlit as st
+import math
+import time
+
+st.set_page_config(
+    page_title="Square Root Calculator",
+    page_icon="√",
+    layout="centered"
+)
+
+# HTML and CSS styling
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+.title {
+    color: white;
+    text-align: center;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 17px;
+}
+
+div.stButton > button {
+    background-color: #2563eb;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+}
+
+div.stButton > button:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
+
+.result {
+    background: white;
+    color: #141e30;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.footer {
+    color: #cbd5e1;
+    text-align: center;
+    margin-top: 40px;
+}
+</style>
+
+<div class="title">√ Square Root Calculator</div>
+<div class="subtitle">
+Find the square root of integers and floating-point numbers!
+</div>
+""", unsafe_allow_html=True)
+
+st.write("")
+
+# Select number type
+choice = st.radio(
+    "What type of number do you want to use?",
+    ["Float", "Integer"],
+    horizontal=True
+)
+
+# Number input
+if choice == "Float":
+    number = st.number_input(
+        "Enter a floating-point number:",
+        value=25.0,
+        step=0.1,
+        format="%.4f"
+    )
+else:
+    number = st.number_input(
+        "Enter an integer:",
+        value=25,
+        step=1
+    )
+
+# Accuracy check option
+accuracy = st.radio(
+    "Do you want to check the computer's accuracy?",
+    ["Yes", "No"],
+    horizontal=True
+)
+
+# Calculate button
+if st.button("Calculate Square Root", use_container_width=True):
+
+    if number < 0:
+        st.error("Invalid input! Negative numbers do not have real square roots.")
+
+    else:
+        ans = math.sqrt(number)
+
+        st.markdown(
+            f"""
+            <div class="result">
+                √{number} = {ans:.8f}
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        if accuracy == "Yes":
+
+            st.subheader("Accuracy Check")
+
+            u = ans * ans
+
+            st.write("**Entered number:**", number)
+            st.write("**Computer's answer:**", ans)
+            st.write("**Answer multiplied by itself:**", u)
+
+            if math.isclose(u, number):
+                st.success("Computer was correct!")
+                st.balloons()
+            else:
+                st.error("The computer's answer was inaccurate.")
+
+        else:
+            st.info("Accuracy check skipped.")
+
+# Footer
+st.markdown("""
+<div class="footer">
+    Made with ❤️ using Python and Streamlit
+</div>
+""", unsafe_allow_html=True)
