@@ -8,9 +8,10 @@ st.set_page_config(
     layout="centered"
 )
 
-# HTML and CSS styling
+# CSS STYLING
 st.markdown("""
 <style>
+
 .stApp {
     background: linear-gradient(135deg, #141e30, #243b55);
 }
@@ -26,6 +27,14 @@ st.markdown("""
     color: #cbd5e1;
     text-align: center;
     font-size: 17px;
+}
+
+.question {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
 }
 
 div.stButton > button {
@@ -66,7 +75,6 @@ div.stButton > button:hover {
     font-size: 16px;
 }
 
-/* White radio labels */
 div[role="radiogroup"] label {
     color: white !important;
 }
@@ -74,6 +82,7 @@ div[role="radiogroup"] label {
 div[role="radiogroup"] p {
     color: white !important;
 }
+
 </style>
 
 <div class="title">√ Square Root Calculator</div>
@@ -85,8 +94,11 @@ Find the square root of integers and floating-point numbers!
 
 st.write("")
 
-# NUMBER TYPE QUESTION
-st.write("**What type of number do you want to use?**")
+# FIRST QUESTION
+st.markdown(
+    '<div class="question">What type of number do you want to use?</div>',
+    unsafe_allow_html=True
+)
 
 choice = st.radio(
     "Number type",
@@ -97,21 +109,27 @@ choice = st.radio(
 
 # NUMBER INPUT
 if choice == "Float":
+
     number = st.number_input(
         "Enter a floating-point number:",
         value=25.0,
         step=0.1,
         format="%.4f"
     )
+
 else:
+
     number = st.number_input(
         "Enter an integer:",
         value=25,
         step=1
     )
 
-# ACCURACY QUESTION
-st.write("**Do you want to check the computer's accuracy?**")
+# SECOND QUESTION
+st.markdown(
+    '<div class="question">Do you want to check the computer\'s accuracy?</div>',
+    unsafe_allow_html=True
+)
 
 accuracy = st.radio(
     "Accuracy check",
@@ -124,11 +142,13 @@ accuracy = st.radio(
 if st.button("Calculate Square Root", use_container_width=True):
 
     if number < 0:
+
         st.error(
             "Invalid input! Negative numbers do not have real square roots."
         )
 
     else:
+
         ans = math.sqrt(number)
 
         st.markdown(
@@ -140,6 +160,7 @@ if st.button("Calculate Square Root", use_container_width=True):
             unsafe_allow_html=True
         )
 
+        # ACCURACY CHECK
         if accuracy == "Yes":
 
             st.subheader("Accuracy Check")
@@ -151,18 +172,25 @@ if st.button("Calculate Square Root", use_container_width=True):
             st.write("**Answer multiplied by itself:**", u)
 
             if math.isclose(u, number):
+
                 st.success("Computer was correct!")
                 st.balloons()
+
             else:
+
                 st.error("The computer's answer was inaccurate.")
 
         else:
+
             st.info("Accuracy check skipped.")
 
-# FOOTER - OWNER CREDIT AT THE VERY BOTTOM
+# FOOTER
 st.markdown("""
 <div class="footer">
     Made with ❤️ using Python and Streamlit
-    <p class="creator">Created by Yuvaan Soni © 2026</p>
+
+    <p class="creator">
+        Created by Yuvaan Soni © 2026
+    </p>
 </div>
 """, unsafe_allow_html=True)
