@@ -72,7 +72,8 @@ div.stButton > button:hover {
 .creator {
     color: white;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 17px;
+    margin-top: 10px;
 }
 
 div[role="radiogroup"] label {
@@ -84,7 +85,10 @@ div[role="radiogroup"] p {
 }
 
 </style>
+""", unsafe_allow_html=True)
 
+# TITLE
+st.markdown("""
 <div class="title">√ Square Root Calculator</div>
 
 <div class="subtitle">
@@ -172,12 +176,10 @@ if st.button("Calculate Square Root", use_container_width=True):
             st.write("**Answer multiplied by itself:**", u)
 
             if math.isclose(u, number):
-
                 st.success("Computer was correct!")
                 st.balloons()
 
             else:
-
                 st.error("The computer's answer was inaccurate.")
 
         else:
@@ -188,9 +190,22 @@ if st.button("Calculate Square Root", use_container_width=True):
 st.markdown("""
 <div class="footer">
     Made with ❤️ using Python and Streamlit
-
-    <p class="creator">
-        Created by Yuvaan Soni © 2026
-    </p>
 </div>
 """, unsafe_allow_html=True)
+
+# OWNER CREDIT
+st.markdown(
+    """
+    <div style="
+        text-align: center;
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        margin-top: 10px;
+        padding-bottom: 20px;
+    ">
+        Created by Yuvaan Soni © 2026
+    </div>
+    """,
+    unsafe_allow_html=True
+)
